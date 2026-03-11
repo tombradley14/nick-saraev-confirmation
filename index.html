@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>You're In | Maker School Webinar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Lexend:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Lexend',sans-serif !important;background:#0d0d0d !important;color:#e8e8e8 !important;min-height:100vh !important;overflow-x:hidden !important}
+
+/* CANVAS */
+canvas{position:fixed !important;top:0 !important;left:0 !important;pointer-events:none !important;z-index:1 !important}
+
+/* GRID */
+.grid-overlay{position:fixed !important;top:0 !important;left:0 !important;width:100% !important;height:100% !important;background-image:linear-gradient(rgba(0,140,255,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,140,255,0.03) 1px,transparent 1px) !important;background-size:60px 60px !important;pointer-events:none !important;z-index:0 !important}
+
+/* MAIN */
+.main{position:relative !important;z-index:10 !important;max-width:680px !important;margin:0 auto !important;padding:60px 24px 80px !important;text-align:center !important}
+
+/* CHECK */
+.check-wrap{margin-bottom:32px !important}
+.check-svg{width:72px !important;height:72px !important}
+.check-circle{fill:none !important;stroke:rgba(0,140,255,0.15) !important;stroke-width:3 !important}
+.check-mark{fill:none !important;stroke:#008cff !important;stroke-width:3 !important;stroke-linecap:round !important;stroke-linejoin:round !important;stroke-dasharray:30 !important;stroke-dashoffset:30 !important;animation:drawCheck 0.6s ease-out 0.4s forwards !important}
+@keyframes drawCheck{to{stroke-dashoffset:0}}
+
+/* HEADING */
+.conf-badge{display:inline-block !important;background:rgba(0,140,255,0.1) !important;border:1px solid rgba(0,140,255,0.3) !important;color:#008cff !important;font-size:12px !important;font-weight:600 !important;padding:5px 14px !important;border-radius:20px !important;letter-spacing:0.8px !important;text-transform:uppercase !important;margin-bottom:20px !important}
+h1{font-family:'DM Sans',sans-serif !important;font-size:clamp(28px,5vw,44px) !important;font-weight:700 !important;color:#ffffff !important;margin-bottom:16px !important;letter-spacing:-0.8px !important;line-height:1.1 !important}
+h1 em{font-style:normal !important;color:#008cff !important}
+.sub{font-size:16px !important;color:#888 !important;line-height:1.6 !important;margin-bottom:48px !important;font-weight:300 !important}
+
+/* STEPS */
+.steps{display:grid !important;grid-template-columns:repeat(auto-fit,minmax(180px,1fr)) !important;gap:16px !important;margin-bottom:48px !important;text-align:left !important}
+.step{background:rgba(255,255,255,0.03) !important;border:1px solid rgba(255,255,255,0.07) !important;border-radius:12px !important;padding:24px !important}
+.step-num{font-family:'DM Sans',sans-serif !important;font-size:11px !important;font-weight:700 !important;color:#008cff !important;text-transform:uppercase !important;letter-spacing:1px !important;margin-bottom:8px !important}
+.step-title{font-family:'DM Sans',sans-serif !important;font-size:14px !important;font-weight:600 !important;color:#ffffff !important;margin-bottom:6px !important}
+.step-text{font-size:12px !important;color:#555 !important;line-height:1.5 !important}
+
+/* WHILE YOU WAIT */
+.wait-section{background:rgba(0,140,255,0.04) !important;border:1px solid rgba(0,140,255,0.12) !important;border-radius:16px !important;padding:36px !important;margin-bottom:40px !important;text-align:left !important}
+.wait-title{font-family:'DM Sans',sans-serif !important;font-size:16px !important;font-weight:700 !important;color:#ffffff !important;margin-bottom:20px !important}
+.wait-links{display:flex !important;flex-direction:column !important;gap:12px !important}
+.wait-link{display:flex !important;align-items:center !important;gap:14px !important;background:rgba(255,255,255,0.03) !important;border:1px solid rgba(255,255,255,0.06) !important;border-radius:10px !important;padding:14px 18px !important;transition:border-color 0.2s !important;text-decoration:none !important}
+.wait-link:hover{border-color:rgba(0,140,255,0.3) !important}
+.wait-link-icon{font-size:20px !important;flex-shrink:0 !important}
+.wait-link-info{flex:1 !important}
+.wait-link-label{font-size:13px !important;font-weight:600 !important;color:#ffffff !important;display:block !important;margin-bottom:2px !important}
+.wait-link-sub{font-size:12px !important;color:#555 !important}
+.wait-link-arrow{color:#008cff !important;font-size:14px !important}
+
+/* EXPECT */
+.expect{background:rgba(255,255,255,0.02) !important;border:1px solid rgba(255,255,255,0.06) !important;border-radius:12px !important;padding:28px !important;margin-bottom:40px !important;text-align:left !important}
+.expect-title{font-family:'DM Sans',sans-serif !important;font-size:14px !important;font-weight:600 !important;color:#888 !important;text-transform:uppercase !important;letter-spacing:0.8px !important;margin-bottom:16px !important}
+.expect-list{display:flex !important;flex-direction:column !important;gap:10px !important}
+.expect-item{display:flex !important;align-items:flex-start !important;gap:10px !important}
+.expect-dot{width:6px !important;height:6px !important;background:#008cff !important;border-radius:50% !important;flex-shrink:0 !important;margin-top:6px !important}
+.expect-text{font-size:13px !important;color:#777 !important;line-height:1.5 !important}
+
+/* LOGO */
+.logo-line{font-family:'DM Sans',sans-serif !important;font-size:16px !important;font-weight:700 !important;color:#333 !important;margin-top:40px !important}
+.logo-line span{color:#008cff !important}
+
+@media(max-width:600px){
+.steps{grid-template-columns:1fr !important}
+}
+</style>
+</head>
+<body>
+<div class="grid-overlay"></div>
+<canvas id="particles"></canvas>
+
+<div class="main">
+  <div class="check-wrap">
+    <svg class="check-svg" viewBox="0 0 72 72">
+      <circle class="check-circle" cx="36" cy="36" r="30"/>
+      <polyline class="check-mark" points="22,37 31,46 50,26"/>
+    </svg>
+  </div>
+
+  <div class="conf-badge">Registration Confirmed</div>
+  <h1>You're <em>in</em>, legend.</h1>
+  <p class="sub">Your spot is reserved. Check your inbox for the calendar invite and joining details. We will see you on the call.</p>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">Step 01</div>
+      <div class="step-title">Check Your Inbox</div>
+      <p class="step-text">Confirmation email is on its way with your unique joining link and calendar invite.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">Step 02</div>
+      <div class="step-title">Add to Calendar</div>
+      <p class="step-text">Block the time now. Replay will be available but the live Q&A is where the real value is.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">Step 03</div>
+      <div class="step-title">Show Up Ready</div>
+      <p class="step-text">The webinar is 60 minutes. Bring one business idea you think could benefit from automation. We will workshop it live.</p>
+    </div>
+  </div>
+
+  <div class="wait-section">
+    <div class="wait-title">While you wait</div>
+    <div class="wait-links">
+      <a href="https://www.youtube.com/@nicksaraev" target="_blank" class="wait-link">
+        <span class="wait-link-icon">&#9654;</span>
+        <div class="wait-link-info">
+          <span class="wait-link-label">Watch Nick's YouTube Channel</span>
+          <span class="wait-link-sub">264K subscribers. Real P&L. No fluff.</span>
+        </div>
+        <span class="wait-link-arrow">&#8599;</span>
+      </a>
+      <a href="https://leftclicker.gumroad.com" target="_blank" class="wait-link">
+        <span class="wait-link-icon">&#128196;</span>
+        <div class="wait-link-info">
+          <span class="wait-link-label">Get the 110-Step Automation Roadmap</span>
+          <span class="wait-link-sub">Free. 4.9/5 stars from 233 reviews.</span>
+        </div>
+        <span class="wait-link-arrow">&#8599;</span>
+      </a>
+      <a href="https://www.skool.com/makerschool" target="_blank" class="wait-link">
+        <span class="wait-link-icon">&#127775;</span>
+        <div class="wait-link-info">
+          <span class="wait-link-label">Preview Maker School</span>
+          <span class="wait-link-sub">2,400 members. 218 lessons. See what's inside.</span>
+        </div>
+        <span class="wait-link-arrow">&#8599;</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="expect">
+    <div class="expect-title">What to expect on the webinar</div>
+    <div class="expect-list">
+      <div class="expect-item">
+        <div class="expect-dot"></div>
+        <p class="expect-text">The 4-step framework: pick the niche, build the demo, find 30 prospects, close the retainer</p>
+      </div>
+      <div class="expect-item">
+        <div class="expect-dot"></div>
+        <p class="expect-text">Live Make.com workflow build. You will see the actual tool in action, not just slides</p>
+      </div>
+      <div class="expect-item">
+        <div class="expect-dot"></div>
+        <p class="expect-text">The exact cold outreach message that gets responses from business owners</p>
+      </div>
+      <div class="expect-item">
+        <div class="expect-dot"></div>
+        <p class="expect-text">How Maker School's 90-day first-client guarantee works and what it takes to qualify</p>
+      </div>
+      <div class="expect-item">
+        <div class="expect-dot"></div>
+        <p class="expect-text">Live Q&A: bring your specific situation and we will map the framework to it</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="logo-line">Maker<span>School</span></div>
+</div>
+
+<script>
+const canvas = document.getElementById('particles');
+const ctx = canvas.getContext('2d');
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+const particles = [];
+for(let i = 0; i < 60; i++){
+  particles.push({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height,
+    vx: (Math.random() - 0.5) * 0.4,
+    vy: -Math.random() * 1.5 - 0.5,
+    radius: Math.random() * 2.5 + 0.5,
+    alpha: Math.random() * 0.4 + 0.1,
+    color: Math.random() > 0.7 ? '0,140,255' : '255,255,255'
+  });
+}
+function animateParticles(){
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  particles.forEach(p => {
+    p.x += p.vx;
+    p.y += p.vy;
+    p.alpha -= 0.002;
+    if(p.alpha <= 0 || p.y < -10){
+      p.y = canvas.height + 10;
+      p.x = Math.random() * canvas.width;
+      p.alpha = Math.random() * 0.4 + 0.1;
+    }
+    ctx.save();
+    ctx.globalAlpha = p.alpha;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgb(' + p.color + ')';
+    ctx.fill();
+    ctx.restore();
+  });
+  requestAnimationFrame(animateParticles);
+}
+animateParticles();
+window.addEventListener('resize', () => { canvas.width = window.innerWidth; canvas.height = window.innerHeight; });
+</script>
+</body>
+</html>
